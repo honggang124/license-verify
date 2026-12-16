@@ -5,7 +5,7 @@
     {
       "code": "VIP-YKHZ-QPGR-63GK-ZM4S",
       "note": "",
-      "active": true,
+      "active": false,
       "machines": [],
       "max_uses": 1,
       "days": 30,
