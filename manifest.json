@@ -1,0 +1,15 @@
+{
+  "name": "发码助手 - 红丽激活码生成器",
+  "short_name": "发码助手",
+  "description": "随时生成红丽阅读器激活码并发布到清单",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
