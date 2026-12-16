@@ -63,6 +63,18 @@
       "expires": "2027-01-15",
       "batch": "B20261216-212620",
       "created": "2026-12-16T13:26:20Z"
+    },
+    {
+      "code": "VIP-BU68-D9YP-NL4W-Z323",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 0,
+      "minutes": 0,
+      "expires": "",
+      "batch": "B20261216-213029",
+      "created": "2026-12-16T13:30:29Z"
     }
   ]
 }
