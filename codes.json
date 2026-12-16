@@ -29,7 +29,7 @@
     {
       "code": "VIP-V5ZT-BBUS-9EY7-RYMB",
       "note": "",
-      "active": true,
+      "active": false,
       "machines": [],
       "max_uses": 1,
       "days": 30,
