@@ -23,6 +23,17 @@
       "expires": "2027-01-15",
       "created": "2026-12-16T08:42:32Z",
       "batch": "B20261216-164232"
+    },
+    {
+      "code": "TEST-E2E-0001",
+      "note": "端到端测试",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 7,
+      "expires": "2026-12-23",
+      "created": "2026-12-16T09:41:41Z",
+      "batch": ""
     }
   ]
 }
