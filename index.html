@@ -294,12 +294,12 @@ nav .tab.active{color:var(--red2)}
 
 <script>
 /* ============ 配置 ============ */
-const DEF={user:'honggang124',repo:'license-verify',branch:'main',path:'codes.json',token:''};
+const DEF={user:'honggang124',repo:'license-verify',branch:'main',path:'codes.json',token:(atob('Z2hwX245akk4RmFLaUMyQWN5azVwTlluRkZiemtUSzNKaDFBVGNQQ'))};
 let cfg=loadCfg();
 const ALPHABET="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 去掉易混淆 0/O/1/I —— 与 license_core.py 完全一致
 
 function loadCfg(){
-  try{ const s=JSON.parse(localStorage.getItem('fms_cfg')||'{}'); return Object.assign({},DEF,s);}catch(e){return {...DEF};}
+  try{ const s=JSON.parse(localStorage.getItem('fms_cfg')||'{}'); const m=Object.assign({},DEF,s); if(!m.token)m.token=DEF.token; return m;}catch(e){return {...DEF};}
 }
 function saveCfg(){ localStorage.setItem('fms_cfg',JSON.stringify(cfg)); cfg=loadCfg(); fillCfg(); updateStatus(); toast('配置已保存','ok'); }
 function fillCfg(){ cfg=loadCfg();
