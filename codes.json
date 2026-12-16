@@ -1,5 +1,18 @@
 {
   "version": 3,
   "updated": "2026-12-16T11:52:32Z",
-  "codes": []
+  "codes": [
+    {
+      "code": "VIP-HE35-TZKU-SS69-YJ7B",
+      "note": "v1.0.4激活测试",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 30,
+      "minutes": 0,
+      "expires": "2027-01-15",
+      "created": "2026-12-16T12:12:36Z",
+      "batch": "B20261216-201236"
+    }
+  ]
 }
