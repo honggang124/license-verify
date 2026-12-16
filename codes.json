@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-16T11:09:45Z",
+  "updated": "2026-12-16T11:11:11Z",
   "codes": [
     {
       "code": "VIP-5Y6T-439R-VK6X-8GJ7-T9CC",
@@ -13,18 +13,6 @@
       "expires": "2026-12-16 19:14",
       "created": "2026-12-16T11:09:38Z",
       "batch": "B20261216-190938"
-    },
-    {
-      "code": "VIP-S2JY-VXA3-64S7-5RM9-GWFL",
-      "note": "",
-      "active": true,
-      "machines": [],
-      "max_uses": 1,
-      "days": 0,
-      "minutes": 5,
-      "expires": "2026-12-16 19:14",
-      "created": "2026-12-16T11:09:45Z",
-      "batch": "B20261216-190945"
     }
   ]
 }
