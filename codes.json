@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-16T10:32:58Z",
+  "updated": "2026-12-16T10:38:58Z",
   "codes": [
     {
       "code": "VIP-VJ9P-STRP-6N3A",
@@ -17,7 +17,7 @@
     {
       "code": "VIP-ULQN-ELJE-7AC7",
       "note": "",
-      "active": true,
+      "active": false,
       "machines": [],
       "max_uses": 1,
       "days": 30,
