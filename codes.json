@@ -63,6 +63,18 @@
       "expires": "2027-01-15",
       "batch": "B20261216-212620",
       "created": "2026-12-16T13:26:20Z"
+    },
+    {
+      "code": "VIP-ESKL-TX5D-FKUG-E6MG",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 31,
+      "minutes": 5,
+      "expires": "2027-01-16",
+      "batch": "B20261216-213746",
+      "created": "2026-12-16T13:37:46Z"
     }
   ]
 }
