@@ -75,6 +75,18 @@
       "expires": "2027-01-16",
       "batch": "B20261216-213746",
       "created": "2026-12-16T13:37:46Z"
+    },
+    {
+      "code": "VIP-V5ZT-BBUS-9EY7-RYMB",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 30,
+      "minutes": 0,
+      "expires": "2027-01-15",
+      "batch": "B20261216-213907",
+      "created": "2026-12-16T13:39:07Z"
     }
   ]
 }
