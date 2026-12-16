@@ -18,11 +18,11 @@
   --gold:#faad14; --shadow:0 8px 30px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-html,body{height:100%}
+html{height:100%}body{min-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   background:var(--bg);color:var(--txt);line-height:1.5;
-  padding-bottom:calc(140px + env(safe-area-inset-bottom));
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
   -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:520px;margin:0 auto;padding:0 16px}
@@ -134,13 +134,6 @@ nav .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-co
   color:var(--dim);font-size:11px;font-weight:600;cursor:pointer;transition:.15s;border:none;background:none;font-family:inherit}
 nav .tab svg{width:21px;height:21px}
 nav .tab.active{color:var(--red2)}
-
-/* 固定发码按钮（生成页常驻，位于导航上方） */
-.gen-float{position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));
-  z-index:19;display:none}
-.gen-float.show{display:flex}
-.gen-float .btn{width:100%}
-@media(min-width:552px){.gen-float{left:calc(50% - 244px);right:auto;width:456px}}
 
 /* 页面切换 */
 .page{display:none}
@@ -297,14 +290,6 @@ nav .tab.active{color:var(--red2)}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33V9a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>设置</button>
 </nav>
 
-<!-- 生成页常驻按钮：固定在导航上方，随时可见可点 -->
-<div class="gen-float show" id="genFloat">
-  <button class="btn btn-primary" onclick="generate()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8-2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>
-    <span>生成并发布到清单</span>
-  </button>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -371,15 +356,10 @@ function utcNow(){return new Date().toISOString().replace(/\.\d{3}Z$/,'Z');}
 /* 统一用 ghRead / ghWrite（定义在下方清单区），生成与清单共用一套 */
 
 /* ============ 生成并发布 ============ */
-let _genBusy=false;
-const GEN_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8-2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>';
-const GEN_SPIN='<svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg>';
 async function generate(){
-  if(_genBusy){toast('正在生成，请稍候');return;}
   if(!isCfgOk()){toast('请先在「设置」里配置令牌','err');openSheet('setSheet');return;}
-  _genBusy=true;
-  const btns=[document.getElementById('genBtn'),document.querySelector('#genFloat .btn')].filter(Boolean);
-  btns.forEach(b=>{b.disabled=true;b.innerHTML=GEN_SPIN+'<span>正在生成发布…</span>';});
+  const btn=document.getElementById('genBtn');
+  btn.disabled=true;btn.innerHTML='<svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><span>正在生成发布…</span>';
   try{
     const count=v('fCount'),prefix=v('fPrefix'),groups=parseInt(v('fGroups')),length=parseInt(v('fLength'));
     const uses=parseInt(v('fUses')),note=v('fNote').trim();
@@ -403,7 +383,7 @@ async function generate(){
     showResult(codes);
     toast('成功生成并发布 '+codes.length+' 个码','ok');
   }catch(e){ toast('失败：'+(e.message||e),'err'); }
-  finally{ btns.forEach(b=>{b.disabled=false;b.innerHTML=GEN_ICON+'<span>生成并发布到清单</span>';}); _genBusy=false; }
+  finally{ btn.disabled=false;btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8-2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg><span>生成并发布到清单</span>'; }
 }
 function showTitle(txt){document.getElementById('resultTitle').textContent=txt;}
 
@@ -461,7 +441,6 @@ async function ghWrite(data,sha,msg){ if(!isCfgOk())throw new Error('请先配�
   if(!r.ok){const t=await r.text();throw new Error('写入失败 '+r.status+': '+t.slice(0,120));}
 }
 async function loadList(){
-  if(!isCfgOk()){toast('请先配置令牌','err');return;}
   const box=document.getElementById('codesList');box.innerHTML='<div class="empty">加载中…</div>';
   try{
     const {data}=await ghRead();const codes=data.codes||[];
@@ -503,7 +482,6 @@ async function testConfig(){ readCfgForm(); if(!cfg.token){toast('请先填令�
 function switchPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.querySelectorAll('nav .tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');
-  document.getElementById('genFloat').classList.toggle('show',id==='pageGen');
   if(id==='pageList')loadList(); if(id==='pageSet')fillCfg();
   window.scrollTo(0,0);}
 function openSheet(id){document.getElementById(id).classList.add('show');}
