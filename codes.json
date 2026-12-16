@@ -42,9 +42,7 @@
       "code": "VIP-FYA8-AQHC-E5KV",
       "note": "",
       "active": true,
-      "machines": [
-        "TEST-MACHINE-VERIFY"
-      ],
+      "machines": [],
       "max_uses": 1,
       "days": 0,
       "minutes": 30,
