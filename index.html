@@ -380,8 +380,9 @@ async function generate(){
         days:daysField, minutes:effMin, expires,batch,created});
     }
     await ghWrite(data,sha,'批量生成激活码 '+batch+' ('+codes.length+')');
-    showResult(codes);
+    // 写入成功后先弹成功提示，再更新界面（界面异常不能反过来报"失败"）
     toast('成功生成并发布 '+codes.length+' 个码','ok');
+    try{ showResult(codes); }catch(e2){ console.warn('showResult:',e2); }
   }catch(e){ toast('失败：'+(e.message||e),'err'); }
   finally{ btn.disabled=false;btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8-2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg><span>生成并发布到清单</span>'; }
 }
@@ -396,7 +397,10 @@ function showResult(codes){
   });
   document.getElementById('resultCard').classList.add('show');
   document.getElementById('resultTitle').textContent='生成成功 · '+codes.length+' 个码已发布';
-  document.getElementById('resultCard').scrollIntoView({behavior:'smooth',block:'center'});
+  try{
+    var rc=document.getElementById('resultCard');
+    if(rc.scrollIntoView){try{rc.scrollIntoView({behavior:'smooth',block:'center'});}catch(e2){try{rc.scrollIntoView(true);}catch(e3){}}}
+  }catch(e){}
 }
 function copyAll(){ const items=[...document.querySelectorAll('#codeList .val')].map(e=>e.textContent);
   if(!items.length)return; copyText(items.join('\n')); }
