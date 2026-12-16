@@ -42,7 +42,9 @@
       "code": "VIP-FYA8-AQHC-E5KV",
       "note": "",
       "active": true,
-      "machines": [],
+      "machines": [
+        "DA72-81DF-F414-99C0"
+      ],
       "max_uses": 1,
       "days": 0,
       "minutes": 30,
