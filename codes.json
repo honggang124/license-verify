@@ -1,66 +1,66 @@
 {
   "version": 3,
-  "updated": "2026-12-16T12:13:59Z",
+  "updated": "2026-12-16T14:12:15Z",
   "codes": [
     {
-      "code": "VIP-YKHZ-QPGR-63GK-ZM4S",
-      "note": "",
-      "active": false,
-      "machines": [],
-      "max_uses": 1,
-      "days": 30,
-      "minutes": 0,
-      "expires": "2027-01-15",
-      "batch": "B20261216-212620",
-      "created": "2026-12-16T13:26:20Z"
-    },
-    {
-      "code": "VIP-ESKL-TX5D-FKUG-E6MG",
+      "code": "VIP-5Y6T-439R-VK6X-8GJ7-T9CC",
       "note": "",
       "active": true,
       "machines": [],
       "max_uses": 1,
-      "days": 31,
+      "days": 0,
       "minutes": 5,
-      "expires": "2027-01-16",
-      "batch": "B20261216-213746",
-      "created": "2026-12-16T13:37:46Z"
+      "expires": "2026-12-16 19:14",
+      "created": "2026-12-16T11:09:38Z",
+      "batch": "B20261216-190938"
     },
     {
-      "code": "VIP-V5ZT-BBUS-9EY7-RYMB",
-      "note": "",
-      "active": false,
-      "machines": [],
-      "max_uses": 1,
-      "days": 30,
-      "minutes": 0,
-      "expires": "2027-01-15",
-      "batch": "B20261216-213907",
-      "created": "2026-12-16T13:39:07Z"
-    },
-    {
-      "code": "VIP-LJZC-P7A4-RP98-WXJZ",
+      "code": "VIP-7HC4-D4KK-5TCL-AVZF",
       "note": "",
       "active": true,
       "machines": [],
       "max_uses": 1,
-      "days": 30,
-      "minutes": 0,
-      "expires": "2027-01-15",
-      "batch": "B20261216-214936",
-      "created": "2026-12-16T13:49:36Z"
+      "days": 0,
+      "minutes": 5,
+      "expires": "2026-12-16 19:44",
+      "created": "2026-12-16T11:39:20Z",
+      "batch": "B20261216-193920"
     },
     {
-      "code": "VIP-M37C-DYMY-H4WB-5V2Z",
+      "code": "VIP-HFFV-U4C7-RPK7",
       "note": "",
       "active": true,
       "machines": [],
       "max_uses": 1,
-      "days": 30,
-      "minutes": 0,
-      "expires": "2027-01-15",
-      "batch": "B20261216-214936",
-      "created": "2026-12-16T13:49:36Z"
+      "days": 0,
+      "minutes": 5,
+      "expires": "2026-12-16 19:57",
+      "created": "2026-12-16T11:52:32Z",
+      "batch": "B20261216-195232"
+    },
+    {
+      "code": "VIP-FYA8-AQHC-E5KV",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 0,
+      "minutes": 30,
+      "expires": "2026-12-16 20:43",
+      "created": "2026-12-16T12:13:59Z",
+      "batch": "B20261216-201359"
+    },
+    {
+      "code": "VIP-65J6-JRN5-K4PX",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 7,
+      "minutes": 10080,
+      "expires": "2026-12-23",
+      "created": "2026-12-16T14:12:15Z",
+      "batch": "B20261216-221215"
     }
   ]
 }
