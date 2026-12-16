@@ -118,6 +118,7 @@ input::placeholder,textarea::placeholder{color:var(--dim)}
 .cl-item:last-child{border-bottom:none}
 .cl-code{font-family:"SF Mono",Consolas,monospace;font-size:13px;font-weight:600;flex:1;word-break:break-all}
 .cl-meta{font-size:10px;color:var(--sub);margin-top:2px}
+.cl-dur{color:var(--gold);font-weight:700}
 .cl-badge{font-size:10px;padding:3px 7px;border-radius:6px;font-weight:700;flex-shrink:0}
 .badge-ok{background:rgba(82,196,26,.15);color:var(--green)}
 .badge-exp{background:rgba(139,151,168,.15);color:var(--sub)}
@@ -455,9 +456,10 @@ async function loadList(){
     box.innerHTML='';
     [...codes].reverse().forEach(c=>{
       const bound=(c.machines||[]).length>0,exp=isExpired(c);
+      const durLbl=durLabelOf(c);
       const el=document.createElement('div');el.className='cl-item';
       el.innerHTML='<div style="flex:1;min-width:0"><div class="cl-code">'+esc(c.code)+'</div>'+
-        '<div class="cl-meta">'+(c.note?esc(c.note)+' · ':'')+(c.expires?('到期 '+esc(c.expires)):'永久')+(bound?' · 已绑'+c.machines.length+'台':'')+'</div></div>'+
+        '<div class="cl-meta">'+(c.note?esc(c.note)+' · ':'')+'<span class="cl-dur">'+durLbl+'</span>'+(c.expires?(' · 到期 '+esc(c.expires)):'')+(bound?' · 已绑'+c.machines.length+'台':'')+'</div></div>'+
         '<span class="cl-badge '+(exp?'badge-exp':'badge-ok')+'">'+(exp?'过期':bound?'已绑':'有效')+'</span>'+
         '<button class="cl-del" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>';
       el.querySelector('.cl-del').onclick=()=>delCode(c.code);
@@ -467,6 +469,22 @@ async function loadList(){
   }catch(e){box.innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>';toast('加载失败','err');}
 }
 function isExpired(c){ if(!c.expires)return false;const s=String(c.expires).replace(' ','T');const t=Date.parse(s.length===10?s+':00':s);return !isNaN(t)&&t<Date.now(); }
+/* 时长显示：优先用 days/minutes，其次按到期日期推算，最后才是永久 */
+function durLabelOf(c){
+  const d=parseInt(c.days)||0,m=parseInt(c.minutes)||0;
+  if(d>0)return d+'天';
+  if(m>0)return m>=60?(m%1440===0?(m/1440)+'天':(m/60).toFixed(1)+'小时'):m+'分钟';
+  if(!c.expires)return '永久';
+  // 没有时长字段但有到期日期：按创建时间估算剩余天数
+  const s=String(c.expires).replace(' ','T');
+  const t=Date.parse(s.length===10?s+':00':s);
+  if(!isNaN(t)){
+    const diff=Math.ceil((t-Date.now())/86400000);
+    if(diff>0)return '剩余'+diff+'天';
+    if(diff===0)return '今天到期';
+  }
+  return '永久';
+}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
 async function delCode(code){
   if(!confirm('确定删除激活码 '+code+' ？此操作不可撤销。'))return;
