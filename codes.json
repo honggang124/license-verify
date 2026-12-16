@@ -51,18 +51,6 @@
       "expires": "2026-12-16 20:43",
       "created": "2026-12-16T12:13:59Z",
       "batch": "B20261216-201359"
-    },
-    {
-      "code": "VIP-TEST-APPVERIFY-0001",
-      "note": "App写入验证",
-      "active": true,
-      "machines": [],
-      "max_uses": 1,
-      "days": 7,
-      "minutes": 0,
-      "expires": "2026-12-23",
-      "batch": "B20261216-205130",
-      "created": "2026-12-16T12:51:30Z"
     }
   ]
 }
