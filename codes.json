@@ -6,7 +6,9 @@
       "code": "VIP-5Y6T-439R-VK6X-8GJ7-T9CC",
       "note": "",
       "active": true,
-      "machines": [],
+      "machines": [
+        "DA72-81DF-F414-99C0"
+      ],
       "max_uses": 1,
       "days": 0,
       "minutes": 5,
