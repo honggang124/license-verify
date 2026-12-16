@@ -127,6 +127,39 @@ input::placeholder,textarea::placeholder{color:var(--dim)}
 .cl-del:active{color:var(--red)}
 .empty{text-align:center;color:var(--dim);font-size:13px;padding:24px 0}
 
+/* ============ 清单多选 + 操作面板 ============ */
+.cl-item.sel{background:rgba(255,77,79,.08);border-radius:8px}
+.cl-check{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--dim);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent}
+.cl-check.on{background:var(--red);border-color:var(--red);color:#fff}
+.cl-item:active{opacity:.75}
+.cl-op{font-size:11px;color:var(--blue);flex-shrink:0;padding:4px 6px;border-radius:6px;background:rgba(88,166,255,.12)}
+.bar{display:none;position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));background:rgba(22,26,33,.97);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);padding:10px 12px;z-index:30;
+  flex-direction:column;gap:8px}
+.bar.show{display:flex}
+.bar-t{font-size:12px;color:var(--sub);text-align:center}
+.bar-r{display:flex;gap:8px}
+.bar-r button{flex:1;border:none;border-radius:10px;padding:11px 4px;font-size:12px;font-weight:700;color:#fff}
+.b-del{background:#d9363e}.b-off{background:#faad14}.b-on{background:#2ea043}.b-ext{background:#8b5cf6}
+.b-copy{background:#58a6ff}.b-csv{background:#475569}
+.op-list{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto}
+.op-list button{display:flex;align-items:center;gap:11px;width:100%;background:var(--bg2);border:1px solid var(--line);
+  border-radius:12px;padding:14px 15px;font-size:14px;font-weight:600;color:var(--txt);cursor:pointer;text-align:left}
+.op-list button .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0}
+.op-list button .ic svg{width:16px;height:16px}
+.op-list button .sub{display:block;font-size:11px;color:var(--sub);font-weight:400;margin-top:2px}
+.op-danger{color:#ff7b72!important;border-color:rgba(255,123,114,.3)!important}
+.op-list .op-info{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:4px}
+.op-info .c{font-family:"SF Mono",Consolas,monospace;font-size:15px;font-weight:700;color:#fff;word-break:break-all}
+.op-info .m{font-size:11.5px;color:var(--sub);margin-top:5px;line-height:1.7}
+.op-info .m b{color:var(--gold)}
+.tag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;margin-right:6px}
+.tag-on{background:rgba(82,196,26,.16);color:var(--green)}
+.tag-off{background:rgba(250,173,20,.16);color:#faad14}
+.tag-exp{background:rgba(139,151,168,.16);color:var(--sub)}
+
 /* 底部导航 */
 nav{position:fixed;bottom:0;left:0;right:0;height:calc(66px + env(safe-area-inset-bottom));
   background:rgba(22,26,33,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);
@@ -246,7 +279,10 @@ nav .tab.active{color:var(--red2)}
   <div class="card">
     <div class="card-h" style="justify-content:space-between">
       <span style="display:flex;align-items:center;gap:9px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>线上清单</span>
-      <button onclick="loadList()" style="background:none;border:none;color:var(--red2);font-size:12px;cursor:pointer;font-weight:700">刷新</button>
+      <span style="display:flex;align-items:center;gap:12px">
+        <button id="selToggle" onclick="toggleSelectMode()" style="background:none;border:none;color:var(--blue);font-size:12px;cursor:pointer;font-weight:700">多选</button>
+        <button onclick="loadList()" style="background:none;border:none;color:var(--red2);font-size:12px;cursor:pointer;font-weight:700">刷新</button>
+      </span>
     </div>
     <div class="card-b">
       <div class="codes-list" id="codesList"><div class="empty">点右上角刷新加载清单</div></div>
@@ -280,6 +316,29 @@ nav .tab.active{color:var(--red2)}
     </div>
   </div>
 </div>
+</div>
+
+<!-- 批量操作栏 -->
+<div class="bar" id="bulkBar">
+  <div class="bar-t" id="bulkTip">已选 0 个</div>
+  <div class="bar-r">
+    <button class="b-copy" onclick="bulkCopy()">复制</button>
+    <button class="b-ext" onclick="bulkExtend()">延长</button>
+    <button class="b-off" onclick="bulkToggle(false)">停用</button>
+    <button class="b-on" onclick="bulkToggle(true)">启用</button>
+    <button class="b-del" onclick="bulkDelete()">删除</button>
+  </div>
+  <div class="bar-r">
+    <button class="b-csv" onclick="exportCsv()">导出 CSV</button>
+  </div>
+</div>
+
+<!-- 单码操作面板 -->
+<div class="sheet" id="opSheet" onclick="if(event.target===this)closeSheet('opSheet')">
+  <div class="sheet-inner">
+    <div class="sheet-t"><span>激活码操作</span><button class="x" onclick="closeSheet('opSheet')">&times;</button></div>
+    <div id="opBody"></div>
+  </div>
 </div>
 
 <!-- 底部导航 -->
@@ -481,24 +540,207 @@ async function loadList(){
   const box=document.getElementById('codesList');box.innerHTML='<div class="empty">加载中…</div>';
   try{
     const {data}=await ghRead();const codes=data.codes||[];
+    listCodes=codes;
     document.getElementById('statTotal').textContent=codes.length;
     document.getElementById('statActive').textContent=codes.filter(c=>c.active!==false&&!isExpired(c)).length;
     document.getElementById('statBound').textContent=codes.filter(c=>(c.machines||[]).length>0).length;
     if(!codes.length){box.innerHTML='<div class="empty">清单为空</div>';return;}
     box.innerHTML='';
     [...codes].reverse().forEach(c=>{
-      const bound=(c.machines||[]).length>0,exp=isExpired(c);
+      const bound=(c.machines||[]).length>0,exp=isExpired(c),off=c.active===false;
       const durLbl=durLabelOf(c);
-      const el=document.createElement('div');el.className='cl-item';
-      el.innerHTML='<div style="flex:1;min-width:0"><div class="cl-code">'+esc(c.code)+'</div>'+
+      const el=document.createElement('div');el.className='cl-item'+(selMode?' sel':'');
+      el.innerHTML=(selMode?'<span class="cl-check'+(selected.has(c.code)?' on':'')+'">✓</span>':'')+
+        '<div style="flex:1;min-width:0" data-act="open"><div class="cl-code">'+esc(c.code)+'</div>'+
         '<div class="cl-meta">'+(c.note?esc(c.note)+' · ':'')+'<span class="cl-dur">'+durLbl+'</span>'+(c.expires?(' · 到期 '+esc(c.expires)):'')+(bound?' · 已绑'+c.machines.length+'台':'')+'</div></div>'+
-        '<span class="cl-badge '+(exp?'badge-exp':'badge-ok')+'">'+(exp?'过期':bound?'已绑':'有效')+'</span>'+
-        '<button class="cl-del" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>';
-      el.querySelector('.cl-del').onclick=()=>delCode(c.code);
-      el.querySelector('.cl-code').onclick=()=>copyText(c.code);
+        '<span class="cl-badge '+(off?'badge-exp':(exp?'badge-exp':'badge-ok'))+'">'+(off?'停用':exp?'过期':bound?'已绑':'有效')+'</span>'+
+        (selMode?'':'<span class="cl-op">操作</span>');
+      el.querySelector('[data-act="open"]').onclick=(ev)=>{
+        if(selMode){toggleSel(c.code);return;}
+        ev.stopPropagation(); openOp(c.code);
+      };
+      if(selMode) el.onclick=()=>toggleSel(c.code);
       box.appendChild(el);
     });
+    updBulkBar();
   }catch(e){box.innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>';toast('加载失败','err');}
+}
+/* ============ 清单：多选与批量操作 ============ */
+let listCodes=[], selMode=false, selected=new Set();
+function toggleSelectMode(){
+  selMode=!selMode; selected.clear();
+  const btn=document.getElementById('selToggle'); if(btn) btn.textContent=selMode?'取消多选':'多选';
+  loadList();
+}
+function toggleSel(code){
+  if(selected.has(code))selected.delete(code); else selected.add(code);
+  loadList();
+}
+function updBulkBar(){
+  const bar=document.getElementById('bulkBar'),tip=document.getElementById('bulkTip');
+  if(!bar)return;
+  if(selMode&&selected.size){bar.classList.add('show');tip.textContent='已选 '+selected.size+' 个';}
+  else bar.classList.remove('show');
+}
+function selectedCodes(){ return listCodes.filter(c=>selected.has(c.code)); }
+async function bulkCopy(){
+  const cs=selectedCodes(); if(!cs.length)return;
+  copyText(cs.map(c=>c.code).join('\n'));
+}
+async function bulkToggle(active){
+  const cs=selectedCodes(); if(!cs.length)return;
+  if(!confirm('确定'+(active?'启用':'停用')+'选中的 '+cs.length+' 个激活码？'))return;
+  const set=new Set(cs.map(c=>c.code));
+  try{
+    await ghUpdate(d=>{ d.codes.forEach(c=>{ if(set.has(c.code)) c.active=active; }); },
+      (active?'批量启用 ':'批量停用 ')+cs.length+' 个码');
+    toast('已'+(active?'启用':'停用')+' '+cs.length+' 个码','ok');
+    selected.clear(); loadList();
+  }catch(e){toast('操作失败：'+(e.message||e),'err');}
+}
+async function bulkDelete(){
+  const cs=selectedCodes(); if(!cs.length)return;
+  if(!confirm('确定删除选中的 '+cs.length+' 个激活码？删除后无法恢复。'))return;
+  const set=new Set(cs.map(c=>c.code));
+  try{
+    await ghUpdate(d=>{ d.codes=(d.codes||[]).filter(c=>!set.has(c.code)); },'批量删除 '+cs.length+' 个码');
+    toast('已删除 '+cs.length+' 个码','ok');
+    selected.clear(); loadList();
+  }catch(e){toast('删除失败：'+(e.message||e),'err');}
+}
+async function bulkExtend(){
+  const cs=selectedCodes(); if(!cs.length)return;
+  const inp='延长 '+cs.length+' 个码的有效期：\n输入天数（0 = 设为永久）';
+  const s=prompt(inp,'30'); if(s===null)return;
+  const days=parseInt(s); if(isNaN(days)){toast('请输入天数','err');return;}
+  const set=new Set(cs.map(c=>c.code));
+  try{
+    await ghUpdate(d=>{ d.codes.forEach(c=>{ if(set.has(c.code)) extendExpiry(c,days); }); },
+      '批量延长 '+cs.length+' 个码');
+    toast(days<=0?'已设为永久':'已延长 '+days+' 天','ok');
+    selected.clear(); loadList();
+  }catch(e){toast('操作失败：'+(e.message||e),'err');}
+}
+/* 延长有效期：与 license_core.extend_expiry 保持一致 */
+function extendExpiry(item,extraDays){
+  if(extraDays<=0){ item.expires=''; item.days=0; item.minutes=0; return ''; }
+  const cur=parseExpires(item.expires);
+  const base=cur||new Date();
+  const n=new Date(base.getTime()); n.setDate(n.getDate()+extraDays);
+  const hadTime=cur&&(cur.getHours()||cur.getMinutes());
+  item.expires=hadTime?fmtDateTime(n):fmtDate(n);
+  item.days=(parseInt(item.days)||0)+extraDays;
+  return item.expires;
+}
+function parseExpires(s){
+  const t=String(s||'').trim(); if(!t)return null;
+  let m=t.match(/^(\d{4})-(\d{2})-(\d{2})[ ]?(\d{2})?:?(\d{2})?/);
+  if(!m)return null;
+  return new Date(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0));
+}
+/* 导出 CSV：与 license_core.export_csv 同样的列 */
+function exportCsv(){
+  const head=['激活码','备注','状态','已绑定电脑','台数上限','有效天数','到期日','生成时间','批次'];
+  const rows=[head];
+  listCodes.forEach(c=>{
+    const off=c.active===false,exp=isExpired(c);
+    rows.push([c.code||'',c.note||'',off?'已停用':(exp?'已过期':'生效中'),
+      (c.machines||[]).join('; '),c.max_uses||'不限',c.days||'永久',
+      c.expires||'永久',c.created||'',c.batch||'']);
+  });
+  const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  try{
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='激活码_'+fmtDate(new Date())+'.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+    toast('已导出 '+listCodes.length+' 条','ok');
+  }catch(e){
+    copyText(csv); toast('已复制 CSV 内容，可粘贴到表格','ok');
+  }
+}
+/* ============ 单码操作面板 ============ */
+function findCode(code){ return listCodes.find(c=>c.code===code); }
+function openOp(code){
+  const c=findCode(code); if(!c){toast('未找到该激活码','err');return;}
+  const off=c.active===false,exp=isExpired(c),ms=c.machines||[];
+  const st=off?'<span class="tag tag-off">已停用</span>':exp?'<span class="tag tag-exp">已过期</span>':'<span class="tag tag-on">生效中</span>';
+  const body=document.getElementById('opBody');
+  body.innerHTML=
+    '<div class="op-info"><div class="c">'+esc(c.code)+'</div>'+
+    '<div class="m">'+st+'<span class="cl-dur">'+durLabelOf(c)+'</span>'+(c.expires?(' · 到期 '+esc(c.expires)):' · 永久')+
+    (c.note?'<br>备注：'+esc(c.note):'')+
+    (ms.length?('<br>已绑：'+ms.map(esc).join('<br>')):'<br>未绑定电脑（通用码）')+
+    '<br>台数上限：'+(c.max_uses||'不限')+'</div></div>'+
+    '<div class="op-list">'+
+    '<button onclick="opCopy(\''+c.code+'\')"><span class="ic" style="background:rgba(88,166,255,.16);color:#58a6ff">📋</span><span>复制激活码<span class="sub">复制到剪贴板</span></span></button>'+
+    '<button onclick="opExtend(\''+c.code+'\')"><span class="ic" style="background:rgba(139,92,246,.16);color:#a78bfa">📅</span><span>延长有效期<span class="sub">按天延长，或设为永久</span></span></button>'+
+    (off?'<button onclick="opToggle(\''+c.code+'\',true)"><span class="ic" style="background:rgba(46,160,67,.16);color:#3fb950">✓</span><span>启用<span class="sub">恢复为可用状态</span></span></button>'
+        :'<button onclick="opToggle(\''+c.code+'\',false)"><span class="ic" style="background:rgba(250,173,20,.16);color:#faad14">⏸</span><span>停用<span class="sub">立即失效，客户无法激活</span></span></button>')+
+    (ms.length?'<button onclick="opUnbind(\''+c.code+'\')"><span class="ic" style="background:rgba(14,165,233,.16);color:#38bdf8">🔓</span><span>解绑电脑<span class="sub">当前绑定 '+ms.length+' 台，解绑后可换绑</span></span></button>':'')+
+    '<button onclick="opBind(\''+c.code+'\')"><span class="ic" style="background:rgba(163,113,247,.16);color:#c084fc">🔗</span><span>绑定电脑<span class="sub">填入电脑编码，指定可用机器</span></span></button>'+
+    '<button onclick="opNote(\''+c.code+'\')"><span class="ic" style="background:rgba(88,166,255,.16);color:#58a6ff">📝</span><span>修改备注<span class="sub">当前：'+esc(c.note||'无')+'</span></span></button>'+
+    '<button class="op-danger" onclick="opDelete(\''+c.code+'\')"><span class="ic" style="background:rgba(255,123,114,.16);color:#ff7b72">🗑</span><span style="color:#ff7b72">删除激活码<span class="sub">不可撤销</span></span></button>'+
+    '</div>';
+  openSheet('opSheet');
+}
+async function opCopy(code){ copyText(code); }
+async function opToggle(code,active){
+  try{
+    await ghUpdate(d=>{ const c=(d.codes||[]).find(x=>x.code===code); if(c)c.active=active; },
+      (active?'启用 ':'停用 ')+code);
+    toast(active?'已启用':'已停用','ok'); closeSheet('opSheet'); loadList();
+  }catch(e){toast('操作失败：'+(e.message||e),'err');}
+}
+async function opExtend(code){
+  const s=prompt('延长有效期（天）：\n填 0 表示设为永久','30'); if(s===null)return;
+  const days=parseInt(s); if(isNaN(days)){toast('请输入天数','err');return;}
+  try{
+    await ghUpdate(d=>{ const c=(d.codes||[]).find(x=>x.code===code); if(c)extendExpiry(c,days); },
+      '延长 '+code+' 有效期 '+(days>0?days+' 天':'为永久'));
+    toast(days<=0?'已设为永久':'已延长 '+days+' 天','ok'); closeSheet('opSheet'); loadList();
+  }catch(e){toast('操作失败：'+(e.message||e),'err');}
+}
+async function opBind(code){
+  const s=prompt('绑定电脑：\n请输入电脑编码（如 DA72-1A2B-3C4D-5E6F）'); if(!s||!s.trim())return;
+  const mc=s.trim().toUpperCase();
+  try{
+    await ghUpdate(d=>{ const c=(d.codes||[]).find(x=>x.code===code); if(!c)return;
+      const ms=(c.machines||[]).map(x=>String(x).toUpperCase());
+      if(ms.includes(mc))throw new Error('该电脑已绑定过');
+      const max=parseInt(c.max_uses)||0;
+      if(max>0&&ms.length>=max)throw new Error('绑定台数已满（'+ms.length+'/'+max+'），请先解绑');
+      c.machines=ms.concat([mc]); },'绑定电脑 '+code);
+    toast('已绑定 '+mc,'ok'); closeSheet('opSheet'); loadList();
+  }catch(e){toast('绑定失败：'+(e.message||e),'err');}
+}
+async function opUnbind(code){
+  const c=findCode(code), ms=c.machines||[];
+  if(!ms.length){toast('该激活码还没有绑定电脑','err');return;}
+  const s=prompt('解绑电脑：\n当前绑定：\n'+ms.join('\n')+'\n\n输入要解绑的电脑编码：'); if(!s||!s.trim())return;
+  const mc=s.trim().toUpperCase();
+  try{
+    await ghUpdate(d=>{ const t=(d.codes||[]).find(x=>x.code===code); if(!t)return;
+      t.machines=(t.machines||[]).filter(x=>String(x).toUpperCase()!==mc); },'解绑电脑 '+code);
+    toast('已解绑 '+mc,'ok'); closeSheet('opSheet'); loadList();
+  }catch(e){toast('解绑失败：'+(e.message||e),'err');}
+}
+async function opNote(code){
+  const c=findCode(code);
+  const s=prompt('修改备注：',c.note||''); if(s===null)return;
+  try{
+    await ghUpdate(d=>{ const t=(d.codes||[]).find(x=>x.code===code); if(t)t.note=s; },'修改备注 '+code);
+    toast('备注已保存','ok'); closeSheet('opSheet'); loadList();
+  }catch(e){toast('保存失败：'+(e.message||e),'err');}
+}
+async function opDelete(code){
+  if(!confirm('确定删除激活码 '+code+' ？此操作不可撤销。'))return;
+  try{
+    await ghUpdate(d=>{ d.codes=(d.codes||[]).filter(c=>c.code!==code); },'删除激活码 '+code);
+    toast('已删除','ok'); closeSheet('opSheet'); loadList();
+  }catch(e){toast('删除失败：'+(e.message||e),'err');}
 }
 function isExpired(c){ if(!c.expires)return false;const s=String(c.expires).replace(' ','T');const t=Date.parse(s.length===10?s+':00':s);return !isNaN(t)&&t<Date.now(); }
 /* 时长显示：优先用 days/minutes，其次按到期日期推算，最后才是永久 */
