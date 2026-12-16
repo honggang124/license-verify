@@ -158,7 +158,8 @@ nav .tab.active{color:var(--red2)}
 /* toast */
 .toast{position:fixed;top:calc(20px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-20px);
   background:#2a3340;color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:600;
-  z-index:60;opacity:0;transition:.25s;pointer-events:none;box-shadow:var(--shadow);border:1px solid var(--line);white-space:nowrap}
+  z-index:60;opacity:0;transition:.25s;pointer-events:none;box-shadow:var(--shadow);border:1px solid var(--line);
+  max-width:calc(100vw - 32px);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;line-height:1.5;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.ok{border-color:var(--green)}
 .toast.err{border-color:var(--red)}
@@ -318,8 +319,11 @@ function v(id){return document.getElementById(id).value;}
 function isCfgOk(){ return !!(cfg.token); }
 
 /* ============ 工具 ============ */
-function toast(msg,type){ const t=document.getElementById('toast'); t.textContent=msg;
-  t.className='toast show'+(type?' '+type:''); clearTimeout(t._t); t._t=setTimeout(()=>t.className='toast',2200); }
+function toast(msg,type){ const t=document.getElementById('toast');
+  let s=String(msg==null?'':msg);
+  if(s.length>90) s=s.slice(0,90)+'…';
+  t.textContent=s;
+  t.className='toast show'+(type?' '+type:''); clearTimeout(t._t); t._t=setTimeout(()=>t.className='toast',type==='err'?4000:2200); }
 function toB64(str){const b=new TextEncoder().encode(str);let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s);}
 function fromB64(str){const bin=atob((str||'').replace(/\s/g,''));const a=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(a);}
 function randChar(){const a=new Uint32Array(1);crypto.getRandomValues(a);return ALPHABET[a[0]%ALPHABET.length];}
@@ -372,15 +376,14 @@ async function generate(){
     const daysField=effMin>0&&effDays===0?0:effDays;   // 分钟码的 days 记 0，对齐 add_code
     const batch=batchId(),created=utcNow();
 
-    const {data,sha}=await ghRead();
-    if(!data.codes) data.codes=[];
-    const existing=new Set((data.codes||[]).map(c=>String(c.code||'').toUpperCase()));
-    for(const code of codes){
-      if(existing.has(code))continue;
-      data.codes.push({code,note:note,active:true,machines:[],max_uses:uses,
-        days:daysField, minutes:effMin, expires,batch,created});
-    }
-    await ghWrite(data,sha,'批量生成激活码 '+batch+' ('+codes.length+')');
+    await ghUpdate(d=>{
+      const existing=new Set((d.codes||[]).map(c=>String(c.code||'').toUpperCase()));
+      for(const code of codes){
+        if(existing.has(code))continue;
+        d.codes.push({code,note:note,active:true,machines:[],max_uses:uses,
+          days:daysField, minutes:effMin, expires,batch,created});
+      }
+    },'批量生成激活码 '+batch+' ('+codes.length+')');
     // 写入成功后先弹成功提示，再更新界面（界面异常不能反过来报"失败"）
     toast('成功生成并发布 '+codes.length+' 个码','ok');
     try{ showResult(codes); }catch(e2){ console.warn('showResult:',e2); }
@@ -434,16 +437,45 @@ document.getElementById('durChips').addEventListener('click',e=>{
 document.getElementById('customRow').addEventListener('input',()=>{dur={days:0,minutes:0};updDurPreview();});
 
 /* ============ 清单 ============ */
+/* 把 GitHub 返回的英文错误转成简短中文，避免长英文撑破屏幕 */
+function friendlyErr(status,raw){
+  let msg='';
+  try{ const j=JSON.parse(raw); msg=j.message||''; }catch(e){ msg=String(raw||''); }
+  if(status===401)return '令牌无效或已过期，请在设置里重新填';
+  if(status===403)return '令牌权限不足（需要 Contents 读写）';
+  if(status===404)return '找不到仓库或清单文件，请检查设置';
+  if(status===409)return '清单刚被其他操作更新，正在自动重试';
+  if(status===422)return '数据校验失败：'+(msg.slice(0,60)||'格式有误');
+  if(status>=500)return 'GitHub 服务器繁忙，请稍后重试';
+  return (msg||'未知错误').slice(0,60);
+}
 async function ghRead(){ if(!isCfgOk())throw new Error('请先配置令牌');
   const r=await fetch(api('/contents/'+cfg.path+'?ref='+cfg.branch),{headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+cfg.token}});
-  if(!r.ok){const t=await r.text();throw new Error('读取失败 '+r.status+': '+t.slice(0,120));}
+  if(!r.ok){const t=await r.text();const e=new Error(friendlyErr(r.status,t));e.status=r.status;throw e;}
   const j=await r.json(); return {data:JSON.parse(fromB64(j.content)),sha:j.sha};
 }
 async function ghWrite(data,sha,msg){ if(!isCfgOk())throw new Error('请先配置令牌');
   const body={message:msg||'generate code via mobile app',content:toB64(JSON.stringify(data,null,2)),branch:cfg.branch,sha:sha};
   const r=await fetch(api('/contents/'+cfg.path),{method:'PUT',
     headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+cfg.token,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  if(!r.ok){const t=await r.text();throw new Error('写入失败 '+r.status+': '+t.slice(0,120));}
+  if(!r.ok){const t=await r.text();const e=new Error(friendlyErr(r.status,t));e.status=r.status;throw e;}
+}
+/* 读-改-写，遇到 SHA 冲突（409）自动重新读取并重试，避免"清单已被更新"报错 */
+async function ghUpdate(mutator,msg,maxTry){
+  maxTry=maxTry||3;
+  let lastErr=null;
+  for(let i=0;i<maxTry;i++){
+    const {data,sha}=await ghRead();
+    if(!data.codes)data.codes=[];
+    mutator(data);
+    try{ await ghWrite(data,sha,msg); return data; }
+    catch(e){
+      lastErr=e;
+      if(e.status!==409) throw e;          // 非冲突错误直接抛出
+      await new Promise(r=>setTimeout(r,400*(i+1)));  // 退避后重读最新清单
+    }
+  }
+  throw lastErr||new Error('写入失败，请重试');
 }
 async function loadList(){
   const box=document.getElementById('codesList');box.innerHTML='<div class="empty">加载中…</div>';
@@ -488,9 +520,9 @@ function durLabelOf(c){
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
 async function delCode(code){
   if(!confirm('确定删除激活码 '+code+' ？此操作不可撤销。'))return;
-  try{const {data,sha}=await ghRead();data.codes=(data.codes||[]).filter(c=>c.code!==code);
-    await ghWrite(data,sha,'删除激活码 '+code);toast('已删除','ok');loadList();}
-  catch(e){toast('删除失败：'+e.message,'err');}
+  try{await ghUpdate(d=>{ d.codes=(d.codes||[]).filter(c=>c.code!==code); },'删除激活码 '+code);
+    toast('已删除','ok');loadList();}
+  catch(e){toast('删除失败：'+(e.message||e),'err');}
 }
 
 /* ============ 连接测试 ============ */
