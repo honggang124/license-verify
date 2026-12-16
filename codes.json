@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-16T11:08:11Z",
+  "updated": "2026-12-16T11:08:18Z",
   "codes": [
     {
       "code": "VIP-VJ9P-STRP-6N3A",
@@ -25,18 +25,6 @@
       "created": "2026-12-16T08:42:32Z",
       "batch": "B20261216-164232",
       "minutes": 0
-    },
-    {
-      "code": "VIP-BV4S-WF6T-7JA3",
-      "note": "",
-      "active": true,
-      "machines": [],
-      "max_uses": 1,
-      "days": 0,
-      "minutes": 5,
-      "expires": "2026-12-16 18:37",
-      "created": "2026-12-16T10:32:54Z",
-      "batch": "B20261216-183254"
     }
   ]
 }
