@@ -51,6 +51,18 @@
       "expires": "2026-12-16 20:43",
       "created": "2026-12-16T12:13:59Z",
       "batch": "B20261216-201359"
+    },
+    {
+      "code": "VIP-YKHZ-QPGR-63GK-ZM4S",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 30,
+      "minutes": 0,
+      "expires": "2027-01-15",
+      "batch": "B20261216-212620",
+      "created": "2026-12-16T13:26:20Z"
     }
   ]
 }
