@@ -3,18 +3,6 @@
   "updated": "2026-12-16T14:12:15Z",
   "codes": [
     {
-      "code": "VIP-7HC4-D4KK-5TCL-AVZF",
-      "note": "",
-      "active": true,
-      "machines": [],
-      "max_uses": 1,
-      "days": 0,
-      "minutes": 5,
-      "expires": "2026-12-16 19:44",
-      "created": "2026-12-16T11:39:20Z",
-      "batch": "B20261216-193920"
-    },
-    {
       "code": "VIP-HFFV-U4C7-RPK7",
       "note": "",
       "active": true,
