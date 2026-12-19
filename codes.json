@@ -101,18 +101,6 @@
       "expires": "2027-01-18",
       "created": "2026-12-19T12:13:15Z",
       "batch": "B20261219-201315"
-    },
-    {
-      "code": "VIPPL-AYD8-Q6TD-CZLS-AWV6",
-      "note": "",
-      "active": true,
-      "machines": [],
-      "max_uses": 1,
-      "days": 0,
-      "minutes": 5,
-      "expires": "2026-12-19 20:33",
-      "batch": "B20261219-202849",
-      "created": "2026-12-19T12:28:49Z"
     }
   ]
 }
