@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-19T12:12:49Z",
+  "updated": "2026-12-19T12:13:15Z",
   "codes": [
     {
       "code": "VIP-FYA8-AQHC-E5KV",
@@ -87,6 +87,18 @@
       "expires": "2027-01-18",
       "batch": "B20261219-000128",
       "created": "2026-12-18T16:01:28Z"
+    },
+    {
+      "code": "VIPQQQ-R2JZ-CK5X-7ZHR",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 30,
+      "minutes": 43200,
+      "expires": "2027-01-18",
+      "created": "2026-12-19T12:13:15Z",
+      "batch": "B20261219-201315"
     }
   ]
 }
