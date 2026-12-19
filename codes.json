@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-19T12:02:46Z",
+  "updated": "2026-12-19T12:08:59Z",
   "codes": [
     {
       "code": "VIP-FYA8-AQHC-E5KV",
@@ -99,6 +99,18 @@
       "expires": "2026-12-19 20:07",
       "created": "2026-12-19T12:02:46Z",
       "batch": "B20261219-200246"
+    },
+    {
+      "code": "VIPV-UJ8R-TAPV-3RE6-7849",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 0,
+      "minutes": 30,
+      "expires": "2026-12-19 20:38",
+      "created": "2026-12-19T12:08:59Z",
+      "batch": "B20261219-200859"
     }
   ]
 }
