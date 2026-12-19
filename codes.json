@@ -1,7 +1,19 @@
 {
   "version": 3,
-  "updated": "2026-12-19T12:13:15Z",
+  "updated": "2026-12-19T13:07:35Z",
   "codes": [
+    {
+      "code": "VIP-FYA8-AQHC-E5KV",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 0,
+      "minutes": 30,
+      "expires": "2026-12-16 20:43",
+      "created": "2026-12-16T12:13:59Z",
+      "batch": "B20261216-201359"
+    },
     {
       "code": "VIP-65J6-JRN5-K4PX",
       "note": "",
@@ -80,9 +92,7 @@
       "code": "VIPQQQ-R2JZ-CK5X-7ZHR",
       "note": "",
       "active": true,
-      "machines": [
-        "DA72-81DF-F414-99C0"
-      ],
+      "machines": [],
       "max_uses": 1,
       "days": 30,
       "minutes": 43200,
@@ -91,40 +101,16 @@
       "batch": "B20261219-201315"
     },
     {
-      "code": "VIPVIP-5WST-ATVP-WRGY-6Y2W",
+      "code": "VIP-HQXH-AXMH-LEV4",
       "note": "",
       "active": true,
       "machines": [],
       "max_uses": 1,
       "days": 0,
-      "minutes": 5,
-      "expires": "2026-12-19 21:02",
-      "batch": "B20261219-205748",
-      "created": "2026-12-19T12:57:48Z"
-    },
-    {
-      "code": "VIPVIP-FWWV-H64G-ACNT-KSZ4",
-      "note": "",
-      "active": true,
-      "machines": [],
-      "max_uses": 1,
-      "days": 0,
-      "minutes": 5,
-      "expires": "2026-12-19 21:02",
-      "batch": "B20261219-205748",
-      "created": "2026-12-19T12:57:48Z"
-    },
-    {
-      "code": "VIP-JJYZ-RHM7-UMFZ-JD33",
-      "note": "",
-      "active": true,
-      "machines": [],
-      "max_uses": 1,
-      "days": 0,
-      "minutes": 3,
-      "expires": "2026-12-19 21:07",
-      "batch": "B20261219-210447",
-      "created": "2026-12-19T13:04:47Z"
+      "minutes": 30,
+      "expires": "2026-12-19 21:37",
+      "created": "2026-12-19T13:07:35Z",
+      "batch": "B20261219-210735"
     }
   ]
 }
