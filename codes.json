@@ -53,18 +53,6 @@
       "created": "2026-12-16T14:19:25Z"
     },
     {
-      "code": "VIP-7XSC-EVS4-XVJ3-MGMT",
-      "note": "",
-      "active": true,
-      "machines": [],
-      "max_uses": 1,
-      "days": 0,
-      "minutes": 5,
-      "expires": "2026-12-16 22:35",
-      "batch": "B20261216-223002",
-      "created": "2026-12-16T14:30:02Z"
-    },
-    {
       "code": "VIP-JU4Q-VD2E-CJ3T-HT3Q",
       "note": "",
       "active": true,
