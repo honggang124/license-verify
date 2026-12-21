@@ -141,7 +141,7 @@
     {
       "code": "VIP-D4XC2K-LZTEEW-FBL4HQ-7U543P",
       "note": "",
-      "active": true,
+      "active": false,
       "machines": [
         "DA72-81DF-F414-99C0"
       ],
