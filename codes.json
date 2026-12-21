@@ -123,6 +123,18 @@
       "expires": "2026-12-22 00:25",
       "created": "2026-12-21T15:55:55Z",
       "batch": "B20261221-235555"
+    },
+    {
+      "code": "VIP-55ZA-M65H-KJLL-AMXW",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 0,
+      "minutes": 30,
+      "expires": "2026-12-22 00:28",
+      "batch": "B20261221-235836",
+      "created": "2026-12-21T15:58:36Z"
     }
   ]
 }
