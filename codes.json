@@ -151,6 +151,18 @@
       "expires": "2026-12-22 00:40",
       "batch": "B20261222-003504",
       "created": "2026-12-21T16:35:04Z"
+    },
+    {
+      "code": "VIP-QWH-NTJ-H5T-CEF",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 0,
+      "minutes": 5,
+      "expires": "2026-12-22 00:41",
+      "batch": "B20261222-003600",
+      "created": "2026-12-21T16:36:00Z"
     }
   ]
 }
