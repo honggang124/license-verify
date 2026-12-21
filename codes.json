@@ -137,20 +137,6 @@
       "expires": "2026-12-22 00:28",
       "batch": "B20261221-235836",
       "created": "2026-12-21T15:58:36Z"
-    },
-    {
-      "code": "VIP-D4XC2K-LZTEEW-FBL4HQ-7U543P",
-      "note": "",
-      "active": true,
-      "machines": [
-        "DA72-81DF-F414-99C0"
-      ],
-      "max_uses": 1,
-      "days": 0,
-      "minutes": 5,
-      "expires": "2026-12-22 00:27",
-      "batch": "B20261222-002245",
-      "created": "2026-12-21T16:22:45Z"
     }
   ]
 }
