@@ -155,7 +155,7 @@
     {
       "code": "VIP-QWH-NTJ-H5T-CEF",
       "note": "",
-      "active": true,
+      "active": false,
       "machines": [
         "DA72-81DF-F414-99C0"
       ],
