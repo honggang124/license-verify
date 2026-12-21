@@ -137,6 +137,18 @@
       "expires": "2026-12-22 00:28",
       "batch": "B20261221-235836",
       "created": "2026-12-21T15:58:36Z"
+    },
+    {
+      "code": "VIP-DG2VZ5-SV7D8G-3ZZMA4-JPRPFZ",
+      "note": "",
+      "active": true,
+      "machines": [],
+      "max_uses": 1,
+      "days": 0,
+      "minutes": 5,
+      "expires": "2026-12-22 00:40",
+      "batch": "B20261222-003504",
+      "created": "2026-12-21T16:35:04Z"
     }
   ]
 }
