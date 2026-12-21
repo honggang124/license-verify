@@ -142,7 +142,9 @@
       "code": "VIP-DG2VZ5-SV7D8G-3ZZMA4-JPRPFZ",
       "note": "",
       "active": true,
-      "machines": [],
+      "machines": [
+        "DA72-81DF-F414-99C0"
+      ],
       "max_uses": 1,
       "days": 0,
       "minutes": 5,
