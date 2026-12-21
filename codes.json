@@ -127,7 +127,7 @@
     {
       "code": "VIP-55ZA-M65H-KJLL-AMXW",
       "note": "",
-      "active": true,
+      "active": false,
       "machines": [
         "DA72-81DF-F414-99C0"
       ],
